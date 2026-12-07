@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethio AI Team | Your AI Employees</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f8f6;color:#18352b}
+header{background:#073d32;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:21px;font-weight:bold}
+nav{display:flex;align-items:center;gap:20px}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;font-weight:bold;border-radius:9px}
+.lang{background:white;color:#073d32;padding:10px 15px}
+.hero{background:linear-gradient(120deg,#073d32,#087e55);color:white;padding:65px 7%;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,49px);margin-bottom:15px}
+.hero p{font-size:17px;line-height:1.7;color:#d8eee4;max-width:650px;margin:auto}
+.primary{background:#b7f36b;color:#173b28;padding:14px 23px;margin-top:25px;font-size:15px}
+.container{max-width:1100px;margin:40px auto;padding:0 18px}
+.section-title{text-align:center;margin-bottom:25px}
+.section-title h2{font-size:27px;margin-bottom:9px}
+.section-title p{color:#718078}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.card{background:white;padding:24px;border:1px solid #e4ece6;border-radius:16px;box-shadow:0 4px 15px #18352b08}
+.emoji{font-size:34px;margin-bottom:14px}
+.card h3{margin-bottom:9px}
+.card p{color:#718078;line-height:1.6;font-size:14px}
+.agent-btn{background:#e7f4eb;color:#08613f;padding:11px 15px;margin-top:17px}
+.chat{background:white;border:1px solid #e1eae4;border-radius:16px;padding:22px;max-width:750px;margin:auto}
+.chat p{color:#718078;line-height:1.6;margin:10px 0}
+.chat input{width:100%;padding:15px;border:1px solid #dce5df;border-radius:10px;font-size:15px;margin-top:12px}
+.send{background:#087e55;color:white;padding:14px 22px;margin-top:10px}
+#messages{background:#f4f8f5;padding:13px;border-radius:10px;margin:15px 0;min-height:55px;line-height:1.6}
+footer{background:#073d32;color:white;text-align:center;padding:28px;margin-top:50px}
+@media(min-width:750px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){header{padding:15px;flex-wrap:wrap}nav{width:100%;justify-content:space-between;gap:8px}nav a{font-size:12px}.hero{padding:50px 20px}.grid{grid-template-columns:1fr 1fr}.card{padding:16px}.card h3{font-size:16px}.card p{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🇪🇹 ETHIO AI TEAM</div>
+  <nav>
+    <a href="#home" data-en="Home" data-am="መነሻ">Home</a>
+    <a href="#agents" data-en="AI Agents" data-am="AI ወኪሎች">AI Agents</a>
+    <a href="#team" data-en="Team Chat" data-am="የቡድን ውይይት">Team Chat</a>
+    <button class="lang" onclick="toggleLang()">አማርኛ</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1 data-en="Your AI Employees. One Team."
+      data-am="የእርስዎ AI ሠራተኞች። አንድ ቡድን።">
+    Your AI Employees. One Team.
+  </h1>
+  <p data-en="Build your own AI team to manage business, marketing, finance and customer service."
+     data-am="ንግድዎን፣ ግብይትን፣ ፋይናንስንና የደንበኛ አገልግሎትን የሚረዳ የራስዎን AI ቡድን ይገንቡ።">
+    Build your own AI team to manage business, marketing, finance and customer service.
+  </p>
+  <button class="primary" onclick="document.getElementById('agents').scrollIntoView({behavior:'smooth'})"
+    data-en="Explore AI Agents →" data-am="AI ወኪሎችን ይመልከቱ →">
+    Explore AI Agents →
+  </button>
+</section>
+
+<section class="container" id="agents">
+  <div class="section-title">
+    <h2 data-en="Meet Your AI Team" data-am="የእርስዎን AI ቡድን ያግኙ">Meet Your AI Team</h2>
+    <p data-en="Four intelligent assistants for your business."
+       data-am="ለንግድዎ የሚረዱ አራት ብልህ AI ረዳቶች።">
+      Four intelligent assistants for your business.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">💰</div>
+      <h3>Finance Agent</h3>
+      <p data-en="Manage income, expenses and financial reports."
+         data-am="ገቢን፣ ወጪንና የሂሳብ ሪፖርትን ያዘጋጃል።">
+        Manage income, expenses and financial reports.
+      </p>
+      <button class="agent-btn" onclick="selectAgent('Finance Agent')"
+        data-en="Try Agent" data-am="ይሞክሩ">Try Agent</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📢</div>
+      <h3>Marketing Agent</h3>
+      <p data-en="Create advertising, content and sales ideas."
+         data-am="ማስታወቂያ፣ ይዘትና የሽያጭ ሀሳቦችን ያዘጋጃል።">
+        Create advertising, content and sales ideas.
+      </p>
+      <button class="agent-btn" onclick="selectAgent('Marketing Agent')"
+        data-en="Try Agent" data-am="ይሞክሩ">Try Agent</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤝</div>
+      <h3>Customer Support</h3>
+      <p data-en="Help customers and answer their questions."
+         data-am="ደንበኞችን ይረዳል፣ ጥያቄዎቻቸውንም ይመልሳል።">
+        Help customers and answer their questions.
+      </p>
+      <button class="agent-btn" onclick="selectAgent('Customer Support Agent')"
+        data-en="Try Agent" data-am="ይሞክሩ">Try Agent</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔍</div>
+      <h3>Research Agent</h3>
+      <p data-en="Research markets, competitors and opportunities."
+         data-am="ገበያን፣ ተወዳዳሪዎችንና የንግድ እድሎችን ይመረምራል።">
+        Research markets, competitors and opportunities.
+      </p>
+      <button class="agent-btn" onclick="selectAgent('Research Agent')"
+        data-en="Try Agent" data-am="ይሞክሩ">Try Agent</button>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="team">
+  <div class="section-title">
+    <h2 data-en="Talk to Your AI Team" data-am="ከAI ቡድንዎ ጋር ይወያዩ">
+      Talk to Your AI Team
+    </h2>
+    <p data-en="Choose an agent and describe your task."
+       data-am="AI ወኪል ይምረጡና የሚፈልጉትን ሥራ ይግለጹ።">
+      Choose an agent and describe your task.
+    </p>
+  </div>
+
+  <div class="chat">
+    <strong id="selected">AI Team Assistant</strong>
+    <div id="messages">
+      Welcome! Your AI workspace is ready for its first task.
+    </div>
+    <input id="task" type="text"
+      placeholder="Describe your business task...">
+    <button class="send" onclick="sendTask()"
+      data-en="Send Task →" data-am="ሥራውን ላክ →">
+      Send Task →
+    </button>
+    <p data-en="Preview version: AI API connection will be added in a later step."
+       data-am="የሙከራ ስሪት፦ እውነተኛ AI API በሚቀጥለው ደረጃ ይገናኛል።">
+      Preview version: AI API connection will be added in a later step.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <h3>🇪🇹 ETHIO AI TEAM</h3>
+  <p style="margin-top:10px;color:#d8eee4">
+    Your AI Employees. One Team.
+  </p>
+  <p style="margin-top:15px;font-size:12px">
+    © 2026 Ethio AI Team
+  </p>
+</footer>
+
+<script>
+let currentLang = "en";
+
+function toggleLang(){
+  currentLang = currentLang === "en" ? "am" : "en";
+  document.documentElement.lang = currentLang;
+
+  document.querySelectorAll("[data-en]").forEach(element=>{
+    element.textContent = element.dataset[currentLang];
+  });
+
+  document.querySelector(".lang").textContent =
+    currentLang === "en" ? "አማርኛ" : "English";
+}
+
+function selectAgent(name){
+  document.getElementById("selected").textContent = name;
+  document.getElementById("task").focus();
+  document.getElementById("messages").textContent =
+    name + " selected. Describe your task below.";
+  document.getElementById("team").scrollIntoView({behavior:"smooth"});
+}
+
+function sendTask(){
+  const input = document.getElementById("task");
+  const message = input.value.trim();
+
+  if(!message){
+    input.focus();
+    return;
+  }
+
+  document.getElementById("messages").textContent =
+    "Your task: " + message +
+    " | This is a preview. Connect the AI API to receive a real AI response.";
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
