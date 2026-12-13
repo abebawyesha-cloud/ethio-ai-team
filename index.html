@@ -186,20 +186,38 @@ function selectAgent(name){
   document.getElementById("team").scrollIntoView({behavior:"smooth"});
 }
 
-function sendTask(){
+async function sendTask(){
   const input = document.getElementById("task");
   const message = input.value.trim();
+  const messages = document.getElementById("messages");
 
   if(!message){
     input.focus();
     return;
   }
 
-  document.getElementById("messages").textContent =
-    "Your task: " + message +
-    " | This is a preview. Connect the AI API to receive a real AI response.";
+  messages.textContent = "AI is thinking...";
 
-  input.value = "";
+  try {
+    const { data, error } = await supabaseClient.functions.invoke(
+      "ethio-ai-chat",
+      {
+        body: {
+          message: message,
+          language: currentLang
+        }
+      }
+    );
+
+    if(error) throw error;
+
+    messages.textContent = data.reply || "AI did not return a response.";
+    input.value = "";
+
+  } catch(error) {
+    console.error("AI Error:", error);
+    messages.textContent = "AI connection failed: " + error.message;
+  }
 }
 </script>
 
