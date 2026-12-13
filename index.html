@@ -162,7 +162,10 @@ footer{background:#073d32;color:white;text-align:center;padding:28px;margin-top:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 let currentLang = "en";
-
+const supabaseClient = window.supabase.createClient(
+  "https://hcsryhizfdhhqyvscknb.supabase.co",
+  "sb_publishable_oQx-dgM1-M0WmtKHVUZaWw_XlyTUD51"
+);
 function toggleLang(){
   currentLang = currentLang === "en" ? "am" : "en";
   document.documentElement.lang = currentLang;
