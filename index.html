@@ -51,7 +51,28 @@ footer{background:#073d32;color:white;text-align:center;padding:28px;margin-top:
 <button class="lang" onclick="showAuth('signup')">Sign Up</button> 
   </nav>
 </header>
+<!-- LOGIN AND SIGNUP WINDOW -->
+<div id="authPopup" style="display:none;position:fixed;inset:0;background:#0009;z-index:9999;justify-content:center;align-items:center;padding:20px">
+  <div style="background:white;padding:25px;border-radius:15px;width:100%;max-width:400px">
+    <h2 id="authTitle">Login</h2>
 
+    <input id="authEmail" type="email" placeholder="Email address"
+      style="width:100%;padding:13px;margin-top:15px;border:1px solid #ddd;border-radius:8px">
+
+    <input id="authPassword" type="password" placeholder="Password"
+      style="width:100%;padding:13px;margin-top:12px;border:1px solid #ddd;border-radius:8px">
+
+    <p id="authMessage" style="margin-top:12px"></p>
+
+    <button onclick="submitAuth()" style="background:#087e55;color:white;padding:13px;width:100%;margin-top:15px">
+      Continue
+    </button>
+
+    <button onclick="closeAuth()" style="background:#eee;padding:12px;width:100%;margin-top:10px">
+      Close
+    </button>
+  </div>
+</div>
 <section class="hero" id="home">
   <h1 data-en="Your AI Employees. One Team."
       data-am="የእርስዎ AI ሠራተኞች። አንድ ቡድን።">
