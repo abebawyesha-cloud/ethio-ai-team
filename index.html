@@ -191,7 +191,28 @@ function selectAgent(name){
     name + " selected. Describe your task below.";
   document.getElementById("team").scrollIntoView({behavior:"smooth"});
 }
+async function saveChatHistory(agent, userMessage, aiReply) {
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
 
+  if (!user) {
+    console.log("Login required to save chat history.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("chat_history")
+    .insert({
+      user_id: user.id,
+      agent: agent,
+      user_message: userMessage,
+      ai_reply: aiReply
+    });
+
+  if (error) {
+    console.error("Chat history error:", error.message);
+  }
+}
 async function sendTask(){
   const input = document.getElementById("task");
   const message = input.value.trim();
