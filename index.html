@@ -205,6 +205,7 @@ async function sendTask(){
         body: {
           message: message,
           language: currentLang
+          agent: document.getElementById("selected").textContent
         }
       }
     );
