@@ -241,7 +241,11 @@ agent: document.getElementById("selected").textContent
 
     messages.textContent = data.reply || "AI did not return a response.";
     input.value = "";
-
+await saveChatHistory(
+  document.getElementById("selected").textContent,
+  message,
+  data.reply
+);
   } catch(error) {
     console.error("AI Error:", error);
     messages.textContent = "AI connection failed: " + error.message;
