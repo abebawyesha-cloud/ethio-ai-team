@@ -265,7 +265,7 @@ async function sendTask(){
     return;
   }
 
-  messages.textContent = "AI is thinking...";
+  messages.innerHTML = '<div class="welcome-message">AI is thinking...</div>';
 
   try {
     const { data, error } = await supabaseClient.functions.invoke(
