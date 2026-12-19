@@ -349,7 +349,7 @@ async function submitAuth() {
   const { error } = await supabaseClient.auth.resetPasswordForEmail(
     email,
     {
-      redirectTo: "https://ethio-ai-team.vercel.app"
+     redirectTo: "https://ethio-ai-team.vercel.app/#reset-password" 
     }
   );
 
