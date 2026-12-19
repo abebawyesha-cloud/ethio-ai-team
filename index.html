@@ -279,8 +279,14 @@ function showAuth(mode) {
     mode === "login" ? "Login" : "Create Account";
 
   document.getElementById("authMessage").textContent = "";
-}
 
+  document.getElementById("resetPasswordForm").style.display = "none";
+  document.getElementById("authEmail").style.display = "block";
+  document.getElementById("authPassword").style.display = "block";
+  document.getElementById("forgotButton").style.display = "inline-block";
+  document.getElementById("continueButton").style.display = "block";
+  document.getElementById("newPassword").value = "";
+}
 function closeAuth() {
   document.getElementById("authPopup").style.display = "none";
 }
