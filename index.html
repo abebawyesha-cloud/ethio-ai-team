@@ -378,6 +378,19 @@ async function submitAuth() {
   alert("Your password has been changed.");
   closeAuth();
 }
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    document.getElementById("authPopup").style.display = "flex";
+
+    document.getElementById("authTitle").textContent =
+      "Set New Password";
+
+    document.getElementById("resetPasswordForm").style.display = "block";
+
+    document.getElementById("authEmail").style.display = "none";
+    document.getElementById("authPassword").style.display = "none";
+  }
+});
 </script>
 
 </body>
