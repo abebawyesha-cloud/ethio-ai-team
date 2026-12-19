@@ -78,10 +78,10 @@ footer{background:#073d32;color:white;text-align:center;padding:28px;margin-top:
       style="width:100%;padding:13px;margin-top:12px;border:1px solid #ddd;border-radius:8px">
 
     <p id="authMessage" style="margin-top:12px"></p>
-<button onclick="forgotPassword()" style="background:none;color:#087e55;margin-top:12px">
+<button id="forgotButton" onclick="forgotPassword()" style="background:none;color:#087e55;margin-top:12px">
   Forgot Password?
 </button>
-    <button onclick="submitAuth()" style="background:#087e55;color:white;padding:13px;width:100%;margin-top:15px">
+    <button id="continueButton" onclick="submitAuth()" style="background:#087e55;color:white;padding:13px;width:100%;margin-top:15px">
       Continue
     </button>
 
@@ -385,7 +385,8 @@ async function submitAuth() {
     document.getElementById("authTitle").textContent =
       "Set New Password";
 
-    document.getElementById("resetPasswordForm").style.display = "block";
+    document.getElementById("forgotButton").style.display = "none";
+document.getElementById("continueButton").style.display = "none";
 
     document.getElementById("authEmail").style.display = "none";
     document.getElementById("authPassword").style.display = "none";
