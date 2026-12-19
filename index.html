@@ -55,7 +55,22 @@ footer{background:#073d32;color:white;text-align:center;padding:28px;margin-top:
 <div id="authPopup" style="display:none;position:fixed;inset:0;background:#0009;z-index:9999;justify-content:center;align-items:center;padding:20px">
   <div style="background:white;padding:25px;border-radius:15px;width:100%;max-width:400px">
     <h2 id="authTitle">Login</h2>
+<div id="resetPasswordForm" style="display:none;margin-top:15px">
 
+  <h3>Set New Password</h3>
+
+  <input
+    id="newPassword"
+    type="password"
+    placeholder="Enter new password"
+    style="width:100%;padding:13px;margin-top:12px;border:1px solid #ddd;border-radius:8px">
+
+  <button onclick="updatePassword()"
+    style="background:#087e55;color:white;padding:13px;width:100%;margin-top:15px">
+    Update Password
+  </button>
+
+</div>
     <input id="authEmail" type="email" placeholder="Email address"
       style="width:100%;padding:13px;margin-top:15px;border:1px solid #ddd;border-radius:8px">
 
@@ -63,7 +78,9 @@ footer{background:#073d32;color:white;text-align:center;padding:28px;margin-top:
       style="width:100%;padding:13px;margin-top:12px;border:1px solid #ddd;border-radius:8px">
 
     <p id="authMessage" style="margin-top:12px"></p>
-
+<button onclick="forgotPassword()" style="background:none;color:#087e55;margin-top:12px">
+  Forgot Password?
+</button>
     <button onclick="submitAuth()" style="background:#087e55;color:white;padding:13px;width:100%;margin-top:15px">
       Continue
     </button>
@@ -311,6 +328,31 @@ async function submitAuth() {
   } catch (error) {
     message.textContent = error.message;
   }
+}
+  async function forgotPassword() {
+  const email = document.getElementById("authEmail").value.trim();
+  const message = document.getElementById("authMessage");
+
+  if (!email) {
+    message.textContent = "Please enter your email address first.";
+    return;
+  }
+
+  message.textContent = "Sending password reset email...";
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(
+    email,
+    {
+      redirectTo: "https://ethio-ai-team.vercel.app"
+    }
+  );
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Password reset email sent. Please check your Gmail.";
 }
 </script>
 
