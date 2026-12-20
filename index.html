@@ -265,7 +265,17 @@ async function sendTask(){
     return;
   }
 
-  messages.innerHTML = '<div class="welcome-message">AI is thinking...</div>';
+  messages.innerHTML = "";
+
+  const userBubble = document.createElement("div");
+  userBubble.className = "user-message";
+  userBubble.textContent = message;
+  messages.appendChild(userBubble);
+
+  const aiBubble = document.createElement("div");
+  aiBubble.className = "ai-message";
+  aiBubble.textContent = "AI is thinking...";
+  messages.appendChild(aiBubble);
 
   try {
     const { data, error } = await supabaseClient.functions.invoke(
@@ -273,24 +283,28 @@ async function sendTask(){
       {
         body: {
           message: message,
-        language: currentLang,
-agent: document.getElementById("selected").textContent
+          language: currentLang,
+          agent: document.getElementById("selected").textContent
         }
       }
     );
 
     if(error) throw error;
 
-  aiBubble.textContent = data.reply || "AI did not return a response.";
+    aiBubble.textContent =
+      data.reply || "AI did not return a response.";
+
     input.value = "";
-await saveChatHistory(
-  document.getElementById("selected").textContent,
-  message,
-  data.reply
-);
+
+    await saveChatHistory(
+      document.getElementById("selected").textContent,
+      message,
+      data.reply
+    );
+
   } catch(error) {
     console.error("AI Error:", error);
-    messages.textContent = "AI connection failed: " + error.message;
+    aiBubble.textContent = "AI connection failed: " + error.message;
   }
 }
   let authMode = "login";
