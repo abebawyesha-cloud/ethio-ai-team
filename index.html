@@ -281,9 +281,7 @@ agent: document.getElementById("selected").textContent
 
     if(error) throw error;
 
-    messages.innerHTML = '<div class="welcome-message">' +
-  (data.reply || "AI did not return a response.") +
-  '</div>';
+  aiBubble.textContent = data.reply || "AI did not return a response.";
     input.value = "";
 await saveChatHistory(
   document.getElementById("selected").textContent,
