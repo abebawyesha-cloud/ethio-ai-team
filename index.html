@@ -256,8 +256,16 @@ footer{background:#073d32;color:white;text-align:center;padding:28px;margin-top:
     Welcome! Your AI workspace is ready for its first task.
   </div>
 </div>
-    <input id="task" type="text"
-      placeholder="Describe your business task...">
+    <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+  <input id="task" type="text"
+    placeholder="Describe your business task..."
+    style="flex:1;min-width:0;margin-top:0">
+
+  <button type="button" onclick="startVoiceInput()"
+    style="background:#e7f4eb;color:#08613f;padding:14px;font-size:20px;border-radius:10px">
+    🎤
+  </button>
+</div>
     <button class="send" onclick="sendTask()"
       data-en="Send Task →" data-am="ሥራውን ላክ →">
       Send Task →
