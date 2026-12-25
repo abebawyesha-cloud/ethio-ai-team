@@ -413,6 +413,9 @@ async function sendTask(){
     return;
   }
 
+  const shouldSpeak = voiceMode;
+  voiceMode = false;
+
   messages.innerHTML = "";
 
   const userBubble = document.createElement("div");
@@ -439,15 +442,20 @@ async function sendTask(){
 
     if(error) throw error;
 
-    aiBubble.textContent =
-      data.reply || "AI did not return a response.";
+    const reply = data.reply || "AI did not return a response.";
+
+    aiBubble.textContent = reply;
+
+    if(shouldSpeak && data.reply) {
+      speakReply(data.reply);
+    }
 
     input.value = "";
 
     await saveChatHistory(
       document.getElementById("selected").textContent,
       message,
-      data.reply
+      reply
     );
 
   } catch(error) {
