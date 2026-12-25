@@ -312,6 +312,54 @@ function selectAgent(name){
     name + " selected. Describe your task below.";
   document.getElementById("team").scrollIntoView({behavior:"smooth"});
 }
+  let voiceMode = false;
+
+function startVoiceInput() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice input is not supported. Please use Chrome.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  const language = document.getElementById("responseLanguage").value;
+
+  const voiceLanguages = {
+    am: "am-ET",
+    en: "en-US",
+    om: "om-ET",
+    ti: "ti-ET",
+    auto: "am-ET"
+  };
+
+  recognition.lang = voiceLanguages[language] || "am-ET";
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+    document.getElementById("task").placeholder = "Listening...";
+  };
+
+  recognition.onresult = function(event) {
+    document.getElementById("task").value =
+      event.results[0][0].transcript;
+
+    voiceMode = true;
+    sendTask();
+  };
+
+  recognition.onerror = function(event) {
+    alert("Voice recognition error: " + event.error);
+  };
+
+  recognition.onend = function() {
+    document.getElementById("task").placeholder =
+      "Describe your business task...";
+  };
+
+  recognition.start();
+}
 async function saveChatHistory(agent, userMessage, aiReply) {
   const { data: { user } } =
     await supabaseClient.auth.getUser();
