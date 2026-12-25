@@ -234,6 +234,23 @@ footer{background:#073d32;color:white;text-align:center;padding:28px;margin-top:
 
   <div class="chat">
     <strong id="selected">AI Team Assistant</strong>
+    <div style="margin:15px 0">
+  <label for="responseLanguage"
+    style="display:block;font-weight:bold;margin-bottom:8px">
+    🌐 AI Response Language
+  </label>
+
+  <select id="responseLanguage"
+    style="width:100%;padding:13px;border:1px solid #dce5df;border-radius:10px;font-size:15px;background:white">
+
+    <option value="auto">Auto — Detect my language</option>
+    <option value="am">🇪🇹 አማርኛ</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="om">Afaan Oromo</option>
+    <option value="ti">ትግርኛ</option>
+
+  </select>
+</div>
     <div id="messages">
   <div class="welcome-message">
     Welcome! Your AI workspace is ready for its first task.
